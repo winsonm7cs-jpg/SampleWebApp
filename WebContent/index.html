@@ -1,62 +1,363 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>ALIETTech Fest</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            display: flex;
-            height: 100vh;
-        }
-        .frame {
-            width: 33.33%;
-            padding: 20px;
-            border-right: 2px solid black;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTSAV 2027 - Student Fest Registration</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #ff4b2b 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .header {
+      background: linear-gradient(90deg, #ff416c, #ff4b2b);
+      color: #ffffff;
+      text-align: center;
+      padding: 35px 25px;
+    }
+
+    .header span {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .form-body {
+      padding: 30px 35px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      color: #2575fc;
+      font-weight: 700;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f0f2f5;
+      padding-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      padding: 12px 14px;
+      border: 2px solid #e1e5eb;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2575fc;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .event-card {
+      border: 2px solid #e1e5eb;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fafbfc;
+    }
+
+    .event-card:hover {
+      border-color: #6a11cb;
+      background: #f4f0ff;
+    }
+
+    .event-card input {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      accent-color: #6a11cb;
+    }
+
+    .event-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #222;
+    }
+
+    .event-info small {
+      color: #666;
+      font-size: 0.8rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(37, 117, 252, 0.3);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(37, 117, 252, 0.45);
+    }
+
+    /* Digital Pass Confirmation Card */
+    .pass-box {
+      display: none;
+      background: #f8f9ff;
+      border: 2px dashed #6a11cb;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .pass-box h3 {
+      color: #6a11cb;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .pass-details {
+      text-align: left;
+      background: #ffffff;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+      line-height: 1.7;
+      color: #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .form-body {
+        padding: 25px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Frame 1 -->
-    <div class="frame" style="background-color: lightblue;">
-        <h2>Coding Events</h2>
-        <h4>ALIET - III B.Tech CSE (AI&ML)</h4>
-        <hr>
-        <ul>
-            <li>Code-A-Thon</li>
-            <li>Bug Bounty</li>
-            <li>Web Design</li>
-        </ul>
-        <p><b>Venue:</b> CSE Lab 1</p>
-        <p>Jaya Sai Gorre</p>
+  <div class="container">
+    <div class="header">
+      <span>Annual Techno-Cultural Fest</span>
+      <h1>UTSAV 2027 Registration</h1>
+      <p>Register now to participate in coding, cultural, and gaming competitions!</p>
     </div>
 
-    <!-- Frame 2 -->
-    <div class="frame" style="background-color: lightgreen;">
-        <h2>AI & ML Events</h2>
-        <h4>Andhra Loyola Institute of Engineering & Technology</h4>
-        <hr>
-        <ul>
-            <li>Prompt Engineering</li>
-            <li>ML Model Expo</li>
-            <li>Paper Presentation</li>
-        </ul>
-        <p><b>Venue:</b> AI Seminar Hall</p>
-    </div>
+    <div class="form-body">
+      <form id="festForm">
+        <div class="section-title">1. Student Details</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g., Sai Kiran" required>
+          </div>
+          <div class="form-group">
+            <label for="rollNo">College Roll / ID Number *</label>
+            <input type="text" id="rollNo" placeholder="e.g., 24CSE104" required>
+          </div>
+        </div>
 
-    <!-- Frame 3 -->
-    <div class="frame" style="background-color: lightyellow; border-right: none;">
-        <h2>Spot & Quiz Events</h2>
-        <h4>Dept. of CSE (AI&ML)</h4>
-        <hr>
-        <ul>
-            <li>Tech Quiz</li>
-            <li>Poster Presentation</li>
-            <li>Blind Coding</li>
-        </ul>
-        <p><b>Venue:</b> Main Auditorium</p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="student@college.edu" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="9876543210" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="college">College / Institution Name *</label>
+            <input type="text" id="college" placeholder="Enter your college name" required>
+          </div>
+          <div class="form-group">
+            <label for="department">Department & Year *</label>
+            <select id="department" required>
+              <option value="">-- Select Department --</option>
+              <option value="CSE / IT">CSE / IT</option>
+              <option value="ECE / EEE">ECE / EEE</option>
+              <option value="Mechanical / Civil">Mechanical / Civil</option>
+              <option value="BBA / B.Com / Arts">BBA / B.Com / Arts</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">2. Select Fest Events</div>
+        <div class="events-grid">
+          <label class="event-card">
+            <input type="checkbox" name="events" value="24-Hr Hackathon">
+            <div class="event-info">
+              <strong>💻 Hackathon</strong>
+              <small>Technical • Team / Solo</small>
+            </div>
+          </label>
+
+          <label class="event-card">
+            <input type="checkbox" name="events" value="Robo Wars">
+            <div class="event-info">
+              <strong>🤖 Robo Wars</strong>
+              <small>Robotics • Arena</small>
+            </div>
+          </label>
+
+          <label class="event-card">
+            <input type="checkbox" name="events" value="Battle of Bands">
+            <div class="event-info">
+              <strong>🎸 Battle of Bands</strong>
+              <small>Cultural • Main Stage</small>
+            </div>
+          </label>
+
+          <label class="event-card">
+            <input type="checkbox" name="events" value="Solo / Group Dance">
+            <div class="event-info">
+              <strong>💃 Dance Fiesta</strong>
+              <small>Cultural • Auditorium</small>
+            </div>
+          </label>
+
+          <label class="event-card">
+            <input type="checkbox" name="events" value="E-Sports Arena">
+            <div class="event-info">
+              <strong>🎮 E-Sports</strong>
+              <small>Gaming • Lab 3</small>
+            </div>
+          </label>
+
+          <label class="event-card">
+            <input type="checkbox" name="events" value="Treasure Hunt">
+            <div class="event-info">
+              <strong>🗺️ Treasure Hunt</strong>
+              <small>Fun • Campus-wide</small>
+            </div>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn">Complete Registration</button>
+      </form>
+
+      <!-- Instant Static Entry Pass -->
+      <div class="pass-box" id="passBox">
+        <h3>🎟️ Registration Confirmed!</h3>
+        <p>Take a screenshot of your digital entry pass below:</p>
+        <div class="pass-details" id="passDetails"></div>
+      </div>
     </div>
+  </div>
+
+  <script>
+    document.getElementById('festForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('fullName').value;
+      const roll = document.getElementById('rollNo').value;
+      const college = document.getElementById('college').value;
+      const dept = document.getElementById('department').value;
+
+      const selectedEvents = Array.from(document.querySelectorAll('input[name="events"]:checked'))
+        .map(cb => cb.value);
+
+      if (selectedEvents.length === 0) {
+        alert('Please select at least one fest event to register!');
+        return;
+      }
+
+      const passId = 'FEST-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('passDetails').innerHTML = `
+        <strong>Pass ID:</strong> ${passId}<br>
+        <strong>Student Name:</strong> ${name} (${roll})<br>
+        <strong>College:</strong> ${college}<br>
+        <strong>Department:</strong> ${dept}<br>
+        <strong>Registered Events:</strong> ${selectedEvents.join(', ')}
+      `;
+
+      const passBox = document.getElementById('passBox');
+      passBox.style.display = 'block';
+      passBox.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
 
 </body>
 </html>
